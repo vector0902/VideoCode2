@@ -17,8 +17,10 @@ def get_api_key() -> str:
     return api_key
 
 
-OPENROUTER_API_KEY = get_api_key()
-MODEL_NAME = "openai/gpt-4o-mini"
+# OPENROUTER_API_KEY = get_api_key()
+# MODEL_NAME = "openai/gpt-4o-mini"
+OPENROUTER_API_KEY = "xxx"
+MODEL_NAME = "my-fixed-model"
 
 TOOLS = [
     {
@@ -52,6 +54,8 @@ class AppLogger:
     def log(self, message):
         """Log a message to both file and console."""
 
+        print(message)
+
         # Log to file
         with open(self.log_file, 'a') as f:
             f.write(message + "\n")
@@ -63,7 +67,8 @@ logger = AppLogger()
 class LLMProcessor:
     def __init__(self):
         self.api_key = OPENROUTER_API_KEY
-        self.base_url = "https://openrouter.ai/api/v1/chat/completions"
+        # self.base_url = "https://openrouter.ai/api/v1/chat/completions"
+        self.base_url = "http://127.0.0.1:4000/v1/chat/completions"
         self.headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json"
