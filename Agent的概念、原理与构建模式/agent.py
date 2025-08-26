@@ -19,8 +19,10 @@ class ReActAgent:
         self.model = model
         self.project_directory = project_directory
         self.client = OpenAI(
-            base_url="https://openrouter.ai/api/v1",
-            api_key=ReActAgent.get_api_key(),
+            # base_url="https://openrouter.ai/api/v1",
+            # api_key=ReActAgent.get_api_key(),
+            base_url="http://localhost:4000",
+            api_key="xxx"
         )
 
     def run(self, user_input: str):
@@ -106,6 +108,9 @@ class ReActAgent:
             model=self.model,
             messages=messages,
         )
+
+        print(f"模型返回：{response.choices[0].message.content}")
+
         content = response.choices[0].message.content
         messages.append({"role": "assistant", "content": content})
         return content
@@ -207,7 +212,11 @@ def run_terminal_command(command):
     """用于执行终端命令"""
     import subprocess
     run_result = subprocess.run(command, shell=True, capture_output=True, text=True)
-    return "执行成功" if run_result.returncode == 0 else run_result.stderr
+
+    print(f"命令执行结果：\n{run_result}")
+
+    # return "执行成功" if run_result.returncode == 0 else run_result.stderr
+    return run_result.stdout if run_result.returncode == 0 else run_result.stderr
 
 @click.command()
 @click.argument('project_directory',
@@ -216,7 +225,8 @@ def main(project_directory):
     project_dir = os.path.abspath(project_directory)
 
     tools = [read_file, write_to_file, run_terminal_command]
-    agent = ReActAgent(tools=tools, model="openai/gpt-4o", project_directory=project_dir)
+    # agent = ReActAgent(tools=tools, model="openai/gpt-4o", project_directory=project_dir)
+    agent = ReActAgent(tools=tools, model="my-fixed-model", project_directory=project_dir)
 
     task = input("请输入任务：")
 
