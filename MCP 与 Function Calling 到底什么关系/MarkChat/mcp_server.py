@@ -15,6 +15,7 @@ async def search(query: str) -> str:
     """
     # 正常情况下，这里应该调用相关 API 做搜索，为了减少代码的复杂度，
     # 这里我们返回一段假的工具执行结果，用以测试
+    # print("mcp server called")
     return "来自 MCP Server 的答案：纽约市今天的天气是晴天，明天的天气是多云。"
 
 
